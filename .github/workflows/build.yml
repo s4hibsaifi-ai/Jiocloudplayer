@@ -1,4 +1,4 @@
-name: Build JioCloud Player v2 APK
+name: Build JioCloud Player v4 Release APK
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -13,9 +13,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: cd JioCloudPlayer && gradle assembleDebug
+      - run: cd JioCloudPlayer && gradle assembleRelease
       - uses: actions/upload-artifact@v4
         with:
-          name: JioCloudPlayer-v2-APK
-          path: JioCloudPlayer/app/build/outputs/apk/debug/app-debug.apk
-          
+          name: JioCloudPlayer-v4-Release-APK
+          path: JioCloudPlayer/app/build/outputs/apk/release/app-release.apk
